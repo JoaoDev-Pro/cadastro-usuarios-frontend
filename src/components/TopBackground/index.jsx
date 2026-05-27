@@ -7,6 +7,7 @@ function TopBackground({ children }) {
             <img src={UsersImage} alt="Users-Image" />
             {children && <Title>{children}</Title>}
         </Background>
+        
     )
 }
 

@@ -16,7 +16,8 @@ import {
   Avatar,
   UserInfo,
   ButtonsContainer,
-  TrashButton
+  TrashButton,
+  SuccessMessage
 } from './styles.js'
 
 import Footer from '../../components/Footer'
@@ -34,12 +35,20 @@ function ListUsers() {
     getUsers()
   }, [])
 
+  const [successMessage, setSuccessMessage] = useState('')
+
   async function deleteUser(id) {
     await api.delete(`/usuarios/${id}`)
 
     setUsers(prevUsers =>
       prevUsers.filter(user => user.id !== id)
     )
+
+    setSuccessMessage('Usuário excluído com sucesso!')
+
+    setTimeout(() => {
+      setSuccessMessage('')
+    }, 3000)
   }
 
   return (
@@ -50,6 +59,12 @@ function ListUsers() {
         <TopBackground>
           Lista de Usuários
         </TopBackground>
+
+        {successMessage && (
+          <SuccessMessage>
+            {successMessage}
+          </SuccessMessage>
+        )}
 
         <UsersContainer>
 

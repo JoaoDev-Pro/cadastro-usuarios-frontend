@@ -2,17 +2,31 @@ import styled from "styled-components";
 
 export const Container = styled.footer`
   width: 100%;
+
   padding: 20px;
-  margin-top: 20px;
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 
   gap: 12px;
 
   color: #d8d7d3;
   font-size: 14px;
+
+  flex-wrap: wrap;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  
+  p {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    gap: 8px;
+    font-size: 13px;
+  }
 `;
 
 export const IconLink = styled.a`
@@ -35,8 +49,12 @@ export const Icons = styled.div`
 
 export const NameLink = styled.a`
   color: #d8d7d3;
+
   font-weight: 500;
+
   text-decoration: none;
+
+  white-space: nowrap;
 
   transition: 0.3s;
 

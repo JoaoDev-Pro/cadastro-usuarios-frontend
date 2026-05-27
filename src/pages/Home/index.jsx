@@ -1,8 +1,8 @@
 
 
-import { Card, Container, InputLabel, Input, ContainerInputs, Form } from './styles.js'
+import { Card, Container, InputLabel, Input, ContainerInputs, Form, SuccessMessage } from './styles.js'
 
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 import { useNavigate } from 'react-router-dom'
 
@@ -14,12 +14,15 @@ import TopBackground from '../../components/TopBackground'
 
 import Footer from '../../components/Footer';
 
+
 function Home() {
   const inputName = useRef();
   const inputAge = useRef();
   const inputEmail = useRef();
 
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
+
+  const [successMessage, setSuccessMessage] = useState('');
 
   async function registerNewUser() {
     await api.post('/usuarios', {
@@ -27,6 +30,18 @@ function Home() {
       age: parseInt(inputAge.current.value),
       email: inputEmail.current.value
     })
+
+    inputName.current.value = ''
+    inputAge.current.value = ''
+    inputEmail.current.value = ''
+
+    inputName.current.focus()
+
+    setSuccessMessage('Usuário cadastrado com sucesso!')
+
+    setTimeout(() => {
+      setSuccessMessage('')
+    }, 3000)
   }
 
   return (
@@ -34,7 +49,12 @@ function Home() {
 
       <Card>
         <TopBackground>Cadastrar Usuário</TopBackground>
-
+        
+        {successMessage && (
+          <SuccessMessage>
+            {successMessage}
+          </SuccessMessage>
+        )}
         <Form>
 
           <ContainerInputs>
